@@ -1,0 +1,19 @@
+{
+  "name": "zsj-hot-monitor",
+  "version": "1.0.0",
+  "description": "ZSJ Hot Monitor — AI 驱动热点监控系统",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && cd server && npm install && cd ../client && npm install",
+    "dev": "concurrently -k -n server,client -c cyan,magenta \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "node server/index.js",
+    "dev:client": "cd client && npx vite",
+    "start": "concurrently -k -n server,client -c cyan,magenta \"npm run start:server\" \"npm run start:client\"",
+    "start:server": "node server/index.js",
+    "start:client": "cd client && npx vite",
+    "build": "cd client && npm run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
